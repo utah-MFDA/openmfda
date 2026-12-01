@@ -178,6 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -189,6 +190,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -200,6 +202,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -483,6 +486,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -525,13 +529,282 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "name": "control",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgb(255, 153, 0)",
+        "tuning_profile": ""
+      },
+      {
+        "name": "flow",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": ""
+      },
+      {
+        "name": "flush",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgb(132, 132, 0)",
+        "tuning_profile": ""
+      },
+      {
+        "name": "pump",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgb(132, 0, 0)",
+        "tuning_profile": ""
       }
     ],
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {
+      "/component/control.circulate1": [
+        "control"
+      ],
+      "/component/control.circulate2": [
+        "control"
+      ],
+      "/component/control.circulate3": [
+        "control"
+      ],
+      "/component/control.circulate_in": [
+        "control"
+      ],
+      "/component/control.circulate_out": [
+        "control"
+      ],
+      "/component/control.filter1": [
+        "control"
+      ],
+      "/component/control.filter2": [
+        "control"
+      ],
+      "/component/control.filter3": [
+        "control"
+      ],
+      "/component/control.filter4": [
+        "control"
+      ],
+      "/component/control.fluid_in1": [
+        "control"
+      ],
+      "/component/control.fluid_in2": [
+        "control"
+      ],
+      "/component/control.fluid_in3": [
+        "control"
+      ],
+      "/component/control.flush1": [
+        "control"
+      ],
+      "/component/control.flush2": [
+        "control"
+      ],
+      "/component/control.flush3": [
+        "control"
+      ],
+      "/component/control.out": [
+        "control"
+      ],
+      "/component/control.stage": [
+        "control"
+      ],
+      "/component/control{ctrl_pins}": [
+        "control"
+      ],
+      "/component/flush.circulate1": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.circulate2": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.circulate3": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.circulate_in": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.circulate_out": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.filter1": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.filter2": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.filter3": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.filter4": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.fluid_in1": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.fluid_in2": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.fluid_in3": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.flush1": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.flush2": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.flush3": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.out": [
+        "control",
+        "flush"
+      ],
+      "/component/flush.stage": [
+        "control",
+        "flush"
+      ],
+      "/component/flush{ctrl_pins}": [
+        "control",
+        "flush"
+      ],
+      "/component/pump1": [
+        "pump"
+      ],
+      "/component/pump2": [
+        "pump"
+      ],
+      "/component/pump3": [
+        "pump"
+      ],
+      "/component/pump4": [
+        "pump"
+      ],
+      "/component/pump5": [
+        "pump"
+      ],
+      "/component/pump[1..5]": [
+        "pump"
+      ],
+      "/component1/flush.circulate1": [
+        "flush"
+      ],
+      "/component1/flush.circulate2": [
+        "flush"
+      ],
+      "/component1/flush.circulate3": [
+        "flush"
+      ],
+      "/component1/flush.circulate_in": [
+        "flush"
+      ],
+      "/component1/flush.circulate_out": [
+        "flush"
+      ],
+      "/component1/flush.filter1": [
+        "flush"
+      ],
+      "/component1/flush.filter2": [
+        "flush"
+      ],
+      "/component1/flush.filter3": [
+        "flush"
+      ],
+      "/component1/flush.filter4": [
+        "flush"
+      ],
+      "/component1/flush.fluid_in1": [
+        "flush"
+      ],
+      "/component1/flush.fluid_in2": [
+        "flush"
+      ],
+      "/component1/flush.fluid_in3": [
+        "flush"
+      ],
+      "/component1/flush.flush1": [
+        "flush"
+      ],
+      "/component1/flush.flush2": [
+        "flush"
+      ],
+      "/component1/flush.flush3": [
+        "flush"
+      ],
+      "/component1/flush.out": [
+        "flush"
+      ],
+      "/component1/flush.stage": [
+        "flush"
+      ],
+      "/component1/flush{ctrl_pins}": [
+        "flush"
+      ],
+      "/component1/pump_flush1": [
+        "flush"
+      ],
+      "/component1/pump_flush2": [
+        "flush"
+      ],
+      "/component1/pump_flush3": [
+        "flush"
+      ],
+      "/component1/pump_flush4": [
+        "flush"
+      ],
+      "/component1/pump_flush5": [
+        "flush"
+      ],
+      "/component1/pump_flush[1..5]": [
+        "flush"
+      ],
+      "/pump_flush_lh_1": [
+        "flush",
+        "pump"
+      ],
+      "/pump_flush_lh_2": [
+        "flush",
+        "pump"
+      ],
+      "/pump_flush_lh_3": [
+        "flush",
+        "pump"
+      ],
+      "/pump_flush_lh_4": [
+        "flush",
+        "pump"
+      ],
+      "/pump_flush_lh_5": [
+        "flush",
+        "pump"
+      ],
+      "/pump_flush_lh_[1..5]": [
+        "flush",
+        "pump"
+      ]
+    },
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -716,8 +989,15 @@
         "uuid": "ac0907eb-ca5d-4912-8408-468f36c8ded7"
       }
     ],
-    "used_designators": "R1-3,P1-8,C1-6,C9-10,V1-41,J1-33",
-    "variants": []
+    "used_designators": "C1-6,C9-10,J1-33,P1-8,R1-8,V1-41",
+    "variants": [
+      {
+        "name": "state_1"
+      },
+      {
+        "name": "state_6"
+      }
+    ]
   },
   "sheets": [
     [

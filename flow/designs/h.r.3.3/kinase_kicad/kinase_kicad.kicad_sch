@@ -5,7 +5,145 @@
 	(uuid "ac0907eb-ca5d-4912-8408-468f36c8ded7")
 	(paper "A4")
 	(lib_symbols
-		(symbol "mfda:flushing_interface_04x08"
+		(symbol "MFDA:flush"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at -2.286 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "flush_0_1"
+				(polyline
+					(pts
+						(xy -1.3207 0.3905) (xy -0.5587 -0.3715)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.3207 -0.3715) (xy -0.5587 0.3905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 0.762) (xy -1.524 0.762) (xy -1.524 -0.762) (xy -0.762 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 0.762) (xy 0 0.254) (xy 0 -0.254) (xy -0.762 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "flush_1_1"
+				(pin passive line
+					(at 2.54 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "MFDA:flushing_interface_04x08"
 			(exclude_from_sim yes)
 			(in_bom yes)
 			(on_board yes)
@@ -1392,7 +1530,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "mfda:tube_connector"
+		(symbol "MFDA:tube_connector"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1405,13 +1543,14 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at -7.366 0 0)
+				(at -8.636 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify right)
 				)
 			)
 			(property "Value" ""
@@ -2548,16 +2687,6 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 101.6) (xy 156.21 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "971cd000-c44d-4c28-b3ed-aa57a1018262")
-	)
-	(wire
-		(pts
 			(xy 231.14 50.8) (xy 231.14 59.69)
 		)
 		(stroke
@@ -2866,6 +2995,16 @@
 		)
 		(uuid "d4cc5837-c3b2-4069-9635-641f929cf0ab")
 	)
+	(bus
+		(pts
+			(xy 100.33 86.36) (xy 100.33 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8124e9b-ca44-4593-a46b-045d4c5804e2")
+	)
 	(wire
 		(pts
 			(xy 67.31 55.88) (xy 80.01 55.88)
@@ -2898,23 +3037,13 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 101.6) (xy 156.21 101.6)
+			(xy 128.27 101.6) (xy 149.86 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "dc130610-20ba-4918-9f63-382c8b1f03ad")
-	)
-	(bus
-		(pts
-			(xy 100.33 86.36) (xy 100.33 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc32d6d7-0804-46fc-9c15-c08c778e7166")
 	)
 	(wire
 		(pts
@@ -3217,7 +3346,7 @@
 		(uuid "3f31db7a-430a-420a-bbb5-a8ecdf762ca5")
 	)
 	(label "pump_flush_lh_[1..5]"
-		(at 100.33 91.44 180)
+		(at 100.33 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3546,19 +3675,191 @@
 		)
 		(uuid "e8947e1c-bfc0-4ee1-9a39-2a1f89dd80e4")
 	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 100.33 44.45 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "256dc97e-5b4c-4503-a750-73cd8d702d19")
+		(property "Netclass" "pump"
+			(at 97.79 43.7515 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at -27.94 11.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 100.33 88.9 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "375f9e2e-0451-48ca-83e5-4446c0ae5b2a")
+		(property "Netclass" "pump"
+			(at 92.202 87.376 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 105.41 139.7 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad774431-4e52-4402-a6aa-0e5fd96971ce")
+		(property "Netclass" "flush"
+			(at 102.87 139.0015 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at -36.83 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 105.41 90.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d0d47048-6734-43ab-b367-d7e97919299a")
+		(property "Netclass" "control"
+			(at 109.22 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at -2.54 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 105.41 41.91 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d4b40db1-41a1-4647-9b97-af3e6c5c510e")
+		(property "Netclass" "control"
+			(at 109.22 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at -2.54 -46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 82.55 151.13 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "11af0f38-781a-47d9-bcbd-f02a634b5798")
 		(property "Reference" "J6"
-			(at 71.882 151.13 0)
+			(at 79.248 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3578,7 +3879,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 80.01 151.13 0)
+			(at 82.55 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3589,7 +3890,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 151.13 0)
+			(at 82.55 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3600,7 +3901,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 77.47 151.13 0)
+			(at 82.55 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3667,19 +3968,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 140.97 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1dfa4575-ba13-42b4-9779-48cccffa65e8")
 		(property "Reference" "J10"
-			(at 137.668 140.97 0)
+			(at 130.81 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3699,7 +4000,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 140.97 0)
+			(at 127 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3710,7 +4011,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 140.97 0)
+			(at 127 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3721,7 +4022,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 140.97 0)
+			(at 127 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3788,19 +4089,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 143.51 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2c0911c8-ac3c-4ab0-9652-fbc646725623")
 		(property "Reference" "J11"
-			(at 137.668 143.51 0)
+			(at 130.81 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3820,7 +4121,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 143.51 0)
+			(at 127 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3831,7 +4132,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 143.51 0)
+			(at 127 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3842,7 +4143,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 143.51 0)
+			(at 127 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3909,19 +4210,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 161.29 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2f0501da-5a90-4790-9d39-49a416e9f4c3")
 		(property "Reference" "J18"
-			(at 137.668 161.29 0)
+			(at 130.81 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3941,7 +4242,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 161.29 0)
+			(at 127 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3952,7 +4253,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 161.29 0)
+			(at 127 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3963,7 +4264,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 161.29 0)
+			(at 127 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4030,19 +4331,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 146.05 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "386068c6-641b-458e-b6ea-883c74479513")
 		(property "Reference" "J12"
-			(at 137.668 146.304 0)
+			(at 130.81 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4062,7 +4363,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 146.05 0)
+			(at 127 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4073,7 +4374,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 146.05 0)
+			(at 127 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4084,7 +4385,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 146.05 0)
+			(at 127 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4151,19 +4452,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 148.59 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "42e340d4-993d-4e04-9ff1-ff34e0256680")
 		(property "Reference" "J13"
-			(at 137.668 148.59 0)
+			(at 130.81 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4183,7 +4484,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 148.59 0)
+			(at 127 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4194,7 +4495,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 148.59 0)
+			(at 127 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4205,7 +4506,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 148.59 0)
+			(at 127 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4272,7 +4573,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:tube_connector")
 		(at 62.23 46.99 0)
 		(unit 1)
 		(body_style 1)
@@ -4283,7 +4584,7 @@
 		(dnp no)
 		(uuid "44b820c8-3df3-49b0-bc95-928cf4da74fd")
 		(property "Reference" "J2"
-			(at 55.372 46.99 0)
+			(at 51.816 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4398,19 +4699,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 181.61 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4d442f12-374c-4b8f-8ad7-2a97dbd110fa")
 		(property "Reference" "J26"
-			(at 137.668 181.61 0)
+			(at 130.81 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4430,7 +4731,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 181.61 0)
+			(at 127 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4441,7 +4742,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 181.61 0)
+			(at 127 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4452,7 +4753,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 181.61 0)
+			(at 127 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4519,19 +4820,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 151.13 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5ba12840-5bff-4fb5-963c-e1f72bec900f")
 		(property "Reference" "J14"
-			(at 137.922 151.13 0)
+			(at 130.81 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4551,7 +4852,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 151.13 0)
+			(at 127 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4562,7 +4863,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 151.13 0)
+			(at 127 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4573,7 +4874,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 151.13 0)
+			(at 127 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4640,19 +4941,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 171.45 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5ed929a1-07fc-49dc-a783-263bf895c919")
 		(property "Reference" "J22"
-			(at 137.668 171.45 0)
+			(at 130.81 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4672,7 +4973,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 171.45 0)
+			(at 127 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4683,7 +4984,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 171.45 0)
+			(at 127 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4694,7 +4995,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 171.45 0)
+			(at 127 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4761,8 +5062,8 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
-		(at 158.75 105.41 180)
+		(lib_id "MFDA:tube_connector")
+		(at 152.4 101.6 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4772,7 +5073,7 @@
 		(dnp no)
 		(uuid "65a3ada0-e0e2-4f5b-8e38-2e5915873cc0")
 		(property "Reference" "J31"
-			(at 165.862 105.41 0)
+			(at 162.56 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4782,7 +5083,7 @@
 			)
 		)
 		(property "Value" ""
-			(at 162.8775 102.87 0)
+			(at 156.5275 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4792,7 +5093,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:pinhole_325px_0"
-			(at 161.29 105.41 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4803,7 +5104,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 161.29 105.41 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4814,7 +5115,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 163.83 105.41 0)
+			(at 157.48 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4825,7 +5126,7 @@
 			)
 		)
 		(property "Sim.Library" "$(HOME)/.local/share/kicad/9.0/spice/h.r.3.3_0.0.2/pressure_io.lib"
-			(at 158.75 105.41 0)
+			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4836,7 +5137,7 @@
 			)
 		)
 		(property "Sim.Name" "pressure_io_sp"
-			(at 158.75 105.41 0)
+			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4847,7 +5148,7 @@
 			)
 		)
 		(property "Sim.Device" "SUBCKT"
-			(at 158.75 105.41 0)
+			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4858,7 +5159,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=fl_out"
-			(at 158.75 105.41 0)
+			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4887,7 +5188,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:tube_connector")
 		(at 152.4 55.88 180)
 		(unit 1)
 		(body_style 1)
@@ -4898,7 +5199,7 @@
 		(dnp no)
 		(uuid "66f6c150-d422-4436-9eb3-417c9661f4c3")
 		(property "Reference" "J27"
-			(at 159.258 55.88 0)
+			(at 163.068 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5013,7 +5314,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:tube_connector")
 		(at 62.23 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -5024,7 +5325,7 @@
 		(dnp no)
 		(uuid "6b033fcb-2c95-4f80-80cb-8f274bebc078")
 		(property "Reference" "J3"
-			(at 55.626 60.96 0)
+			(at 51.816 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5139,18 +5440,18 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 82.55 158.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "75d0abc3-57ea-461f-9a05-8043e0df7ab2")
 		(property "Reference" "J9"
-			(at 71.628 158.75 0)
+			(at 79.248 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5170,7 +5471,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 80.01 158.75 0)
+			(at 82.55 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5181,7 +5482,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 158.75 0)
+			(at 82.55 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5192,7 +5493,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 77.47 158.75 0)
+			(at 82.55 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5259,19 +5560,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 163.83 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "762f813f-4235-42ee-a48e-0e94d8ef17db")
 		(property "Reference" "J19"
-			(at 137.668 163.83 0)
+			(at 130.81 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5291,7 +5592,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 163.83 0)
+			(at 127 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5302,7 +5603,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 163.83 0)
+			(at 127 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5313,7 +5614,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 163.83 0)
+			(at 127 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5380,7 +5681,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:tube_connector")
 		(at 62.23 44.45 0)
 		(unit 1)
 		(body_style 1)
@@ -5391,7 +5692,7 @@
 		(dnp no)
 		(uuid "82d081ab-082c-45f3-864e-12b126dbfc33")
 		(property "Reference" "J1"
-			(at 55.372 44.45 0)
+			(at 52.07 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5506,19 +5807,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 166.37 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9542e798-0589-4556-9b4c-0a1718f25055")
 		(property "Reference" "J20"
-			(at 137.668 166.37 0)
+			(at 130.81 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5538,7 +5839,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 166.37 0)
+			(at 127 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5549,7 +5850,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 166.37 0)
+			(at 127 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5560,7 +5861,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 166.37 0)
+			(at 127 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5627,19 +5928,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 156.21 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a0c2add7-bbf3-4ebe-8d4d-579aa42f96de")
 		(property "Reference" "J16"
-			(at 137.668 156.21 0)
+			(at 130.81 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5659,7 +5960,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 156.21 0)
+			(at 127 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5670,7 +5971,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 156.21 0)
+			(at 127 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5681,7 +5982,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 156.21 0)
+			(at 127 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5748,18 +6049,18 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 82.55 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ad664b13-55f8-4b5d-a1fd-8c49abccf822")
 		(property "Reference" "J7"
-			(at 71.882 153.67 0)
+			(at 79.248 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5779,7 +6080,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 80.01 153.67 0)
+			(at 82.55 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5790,7 +6091,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 153.67 0)
+			(at 82.55 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5801,7 +6102,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 77.47 153.67 0)
+			(at 82.55 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5868,7 +6169,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:tube_connector")
 		(at 152.4 88.9 180)
 		(unit 1)
 		(body_style 1)
@@ -5879,7 +6180,7 @@
 		(dnp no)
 		(uuid "b105ed69-b9ed-464c-b0b3-beedaf0b383f")
 		(property "Reference" "J29"
-			(at 159.766 88.9 0)
+			(at 162.814 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5994,19 +6295,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 158.75 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b962b79d-5036-4fae-9078-250ad59303d4")
 		(property "Reference" "J17"
-			(at 137.668 158.75 0)
+			(at 130.81 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6026,7 +6327,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 158.75 0)
+			(at 127 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6037,7 +6338,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 158.75 0)
+			(at 127 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6048,7 +6349,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 158.75 0)
+			(at 127 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6115,19 +6416,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 173.99 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c5e7da98-e507-410c-b109-9d4a5e6ff6d4")
 		(property "Reference" "J23"
-			(at 137.668 173.99 0)
+			(at 130.81 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6147,7 +6448,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 173.99 0)
+			(at 127 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6158,7 +6459,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 173.99 0)
+			(at 127 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6169,7 +6470,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 173.99 0)
+			(at 127 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6236,19 +6537,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 168.91 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c9c0b515-e4c4-4917-addb-277543597ac9")
 		(property "Reference" "J21"
-			(at 137.668 168.91 0)
+			(at 130.81 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6268,7 +6569,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 168.91 0)
+			(at 127 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6279,7 +6580,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 168.91 0)
+			(at 127 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6290,7 +6591,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 168.91 0)
+			(at 127 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6357,7 +6658,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:tube_connector")
 		(at 63.5 106.68 0)
 		(unit 1)
 		(body_style 1)
@@ -6368,7 +6669,7 @@
 		(dnp no)
 		(uuid "d2bf6edd-9c4a-493e-a4d6-9b466242fdec")
 		(property "Reference" "J4"
-			(at 57.404 106.68 0)
+			(at 53.848 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6483,19 +6784,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 179.07 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d3b5c0ca-cd0a-4a93-8d83-9375d0693eaa")
 		(property "Reference" "J25"
-			(at 137.668 179.07 0)
+			(at 130.81 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6515,7 +6816,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 179.07 0)
+			(at 127 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6526,7 +6827,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 179.07 0)
+			(at 127 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6537,7 +6838,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 179.07 0)
+			(at 127 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6604,7 +6905,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:tube_connector")
 		(at 152.4 91.44 180)
 		(unit 1)
 		(body_style 1)
@@ -6615,7 +6916,7 @@
 		(dnp no)
 		(uuid "d6cd2a1b-b9d2-4135-9217-4447879ed242")
 		(property "Reference" "J30"
-			(at 159.766 91.44 0)
+			(at 162.56 91.694 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6730,18 +7031,18 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 82.55 148.59 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d7d81c62-98d2-4e44-9913-5f7df459d751")
 		(property "Reference" "J5"
-			(at 71.882 148.59 0)
+			(at 79.248 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6761,7 +7062,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 80.01 148.59 0)
+			(at 82.55 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6772,7 +7073,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 148.59 0)
+			(at 82.55 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6783,7 +7084,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 77.47 148.59 0)
+			(at 82.55 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6850,7 +7151,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:tube_connector")
 		(at 152.4 86.36 180)
 		(unit 1)
 		(body_style 1)
@@ -6861,7 +7162,7 @@
 		(dnp no)
 		(uuid "e23f2052-387c-4207-85f4-03458fb82cde")
 		(property "Reference" "J28"
-			(at 159.766 86.36 0)
+			(at 162.814 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6976,7 +7277,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:flushing_interface_04x08")
+		(lib_id "MFDA:flushing_interface_04x08")
 		(at 213.36 83.82 0)
 		(unit 1)
 		(body_style 1)
@@ -7007,7 +7308,7 @@
 				)
 			)
 		)
-		(property "Footprint" "h.r.3.3:interconnect_8x4"
+		(property "Footprint" "h.r.3.3:interconnect_4x8"
 			(at 222.25 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -7152,19 +7453,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 176.53 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ed578559-b84c-4703-9dc6-eb3efb504650")
 		(property "Reference" "J24"
-			(at 137.668 176.53 0)
+			(at 130.81 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7184,7 +7485,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 176.53 0)
+			(at 127 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7195,7 +7496,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 176.53 0)
+			(at 127 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7206,7 +7507,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 176.53 0)
+			(at 127 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7273,18 +7574,18 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 82.55 156.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f8896426-4519-4d50-ad2b-ff2d0fa52ba3")
 		(property "Reference" "J8"
-			(at 71.882 156.21 0)
+			(at 79.248 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7304,7 +7605,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 80.01 156.21 0)
+			(at 82.55 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7315,7 +7616,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 156.21 0)
+			(at 82.55 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7326,7 +7627,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 77.47 156.21 0)
+			(at 82.55 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7393,19 +7694,19 @@
 		)
 	)
 	(symbol
-		(lib_id "mfda:tube_connector")
+		(lib_id "MFDA:flush")
 		(at 127 153.67 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fe8ca93a-8a31-4e18-a8d3-70645d3c2ff9")
 		(property "Reference" "J15"
-			(at 137.668 153.67 0)
+			(at 130.81 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7425,7 +7726,7 @@
 			)
 		)
 		(property "Footprint" "h.r.3.3:flush_hole_0"
-			(at 129.54 153.67 0)
+			(at 127 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7436,7 +7737,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 153.67 0)
+			(at 127 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7447,7 +7748,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 153.67 0)
+			(at 127 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7531,6 +7832,7 @@
 		(uuid "481bfd06-53f7-40da-8587-8ed1f2dcbc2d")
 		(property "Sheetname" "component"
 			(at 80.01 47.5484 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7542,6 +7844,7 @@
 		)
 		(property "Sheetfile" "component.kicad_sch"
 			(at 80.01 86.9446 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7692,6 +7995,7 @@
 		(uuid "fc156e43-0610-448d-83b6-f35a3f53abf4")
 		(property "Sheetname" "component1"
 			(at 80.01 93.2684 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7703,6 +8007,7 @@
 		)
 		(property "Sheetfile" "component.kicad_sch"
 			(at 80.01 132.6646 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
