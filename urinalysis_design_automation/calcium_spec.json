@@ -1,0 +1,94 @@
+{
+  "assay": "calcium",
+  "input_dict_uL": {
+    "sample": 2.0,
+    "R1": 25.0,
+    "H2O": 225.0
+  },
+  "agreement": 1.0,
+  "model": "openai/gpt-oss-120b",
+  "source_pdf": "CALCIUM ARSENAZO_BASOSR6x117_Urine_US.pdf",
+  "raw_runs": [
+    {
+      "assay": "urine calcium",
+      "inputs": [
+        {
+          "label": "Sample",
+          "role": "sample",
+          "volume_uL": 2.0,
+          "evidence": "Sample:  Volume 2.0 \uf06dL Dilution 0 \uf06dL",
+          "page": 1
+        },
+        {
+          "label": "R1",
+          "role": "reagent",
+          "volume_uL": 25.0,
+          "evidence": "R1 Volume 25 \uf06dL Dilution 225 \uf06dL",
+          "page": 1
+        },
+        {
+          "label": "R1 Diluent",
+          "role": "diluent",
+          "volume_uL": 225.0,
+          "evidence": "R1 Volume 25 \uf06dL Dilution 225 \uf06dL",
+          "page": 1
+        }
+      ],
+      "notes": "R2 has zero volume and zero dilution, so it is omitted. All pages list identical parameters; page\u202f1 was used for evidence."
+    },
+    {
+      "assay": "calcium",
+      "inputs": [
+        {
+          "label": "Sample",
+          "role": "sample",
+          "volume_uL": 2.0,
+          "evidence": "Sample:  Volume 2.0 \u00b5L Dilution 0 \u00b5L",
+          "page": 1
+        },
+        {
+          "label": "R1",
+          "role": "reagent",
+          "volume_uL": 25,
+          "evidence": "R1 Volume 25 \u00b5L Dilution 225 \u00b5L",
+          "page": 1
+        },
+        {
+          "label": "Diluent for R1",
+          "role": "diluent",
+          "volume_uL": 225,
+          "evidence": "R1 Volume 25 \u00b5L Dilution 225 \u00b5L",
+          "page": 1
+        }
+      ],
+      "notes": "R2 has zero volume and zero dilution, so omitted."
+    },
+    {
+      "assay": "calcium",
+      "inputs": [
+        {
+          "label": "Sample",
+          "role": "sample",
+          "volume_uL": 2.0,
+          "evidence": "Sample:  Volume 2.0 \u00b5L Dilution 0 \u00b5L",
+          "page": 1
+        },
+        {
+          "label": "R1",
+          "role": "reagent",
+          "volume_uL": 25.0,
+          "evidence": "R1 Volume 25 \u00b5L Dilution 225 \u00b5L",
+          "page": 1
+        },
+        {
+          "label": "Diluent",
+          "role": "diluent",
+          "volume_uL": 225.0,
+          "evidence": "R1 Volume 25 \u00b5L Dilution 225 \u00b5L",
+          "page": 1
+        }
+      ],
+      "notes": "R2 volume is 0 \u00b5L so omitted; no sample diluent (Dilution 0 \u00b5L)"
+    }
+  ]
+}
