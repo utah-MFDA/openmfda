@@ -64,6 +64,7 @@ def optimize_system(ratios, blocks=2, minimize=False, timeout=10, min_w=5, max_w
                         [[match_error, match_maj, match_ch]],
                          min_w, max_w)
 
+
     match["match_error"] = M.getVal(match_error)
     match["match_error_resist"] = 0.0
     match["max_match_error"] = M.getVal(match_error)

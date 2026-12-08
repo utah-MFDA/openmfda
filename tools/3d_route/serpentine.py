@@ -16,7 +16,7 @@ class Dimension(NamedTuple):
     height: int
     length: int
 
-def optimize(channel, spacing, max_dimensions, min_dimensions, max_error, target):
+def optimize(channel, spacing, max_dimensions, min_dimensions, max_error, target, minimize):
     M = scip.Model()
     error = M.addVar(lb=0.0, ub=max_error)
 
@@ -44,10 +44,17 @@ def optimize(channel, spacing, max_dimensions, min_dimensions, max_error, target
 
     M.addCons(length*(1-error) <= target)
     M.addCons(length*(1+error) >= target)
-    M.addCons(width <= dimension_bound)
-    M.addCons(depth <= dimension_bound)
-    M.addCons(height <= dimension_bound)
-    M.setObjective(dimension_bound, sense="minimize")
+
+    if min_dimensions.width != max_dimensions.width:
+        M.addCons(width <= dimension_bound)
+    if min_dimensions.depth != max_dimensions.depth:
+        M.addCons(depth <= dimension_bound)
+    if min_dimensions.height != max_dimensions.height:
+        M.addCons(height <= dimension_bound)
+
+    if minimize:
+        M.setObjective(dimension_bound, sense="minimize")
+
     solve(M)
     results = {
         "width": M.getVal(width),
@@ -84,6 +91,7 @@ def parse_args():
     parser.add_argument("--min_width", type=int, default= 1)
     parser.add_argument("--max_error", type=float, default= 0)
     parser.add_argument("--target", type=int, default= 2630)
+    parser.add_argument("--minimize", action="store_true")
     return parser.parse_args()
 
 if __name__ == "__main__":
@@ -93,6 +101,6 @@ if __name__ == "__main__":
     spacing = CrossSection(args.spacing_width, args.spacing_height)
     channel = CrossSection(args.channel_width, args.channel_height)
 
-    results = optimize(channel, spacing, max_dimensions, min_dimensions, args.max_error, args.target)
+    results = optimize(channel, spacing, max_dimensions, min_dimensions, args.max_error, args.target, args.minimize)
     for k, v in results.items():
         print(k, v, sep="\t")
