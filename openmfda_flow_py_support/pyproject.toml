@@ -12,7 +12,7 @@ dependencies = [
     "matplotlib>=3.9.2",
     "regex>=2024.9.11",
     "networkx>=3.2.1",
-    "lark>=1.2.2"
+    "lefdef_parse",
 ]
 requires-python = ">=3.9"
 readme = "README.md"
