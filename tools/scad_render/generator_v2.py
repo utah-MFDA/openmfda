@@ -23,7 +23,7 @@ from generator_class import Pin, Component, Nets
 #from route_scripts import link_routes, convert_layers, convert_lengths, get_intersections
 #from route_scripts import check_net_intersections
 import route_scripts
-import component_parse
+import lefdef.component_parse as component_parse
 
 ## Regex parsing
 pin_block_reg = r'^PINS\s*\d*\s*;\w*\n(?|.*\n)*END\s*PINS$'

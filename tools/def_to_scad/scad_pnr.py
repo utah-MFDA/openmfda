@@ -4,7 +4,6 @@ import solid
 import solid.utils
 import os
 # TODO this is such overkill to write a csv
-import numpy as np
 import pandas as pd
 import random
 import opendbpy as odb
@@ -163,14 +162,6 @@ class Params():
 
         print(f"The lower and upper bounds of the chip are:\n\tx: [{x_cdim[0]} {x_cdim[1]}] px\n\ty: [{y_cdim[0]} {y_cdim[1]}] px")
 
-    """
-    This initializes the tensor of the design space.
-    """
-    def design_space_init(self, xspace: int, yspace: int, num_layers: int) :
-        ys =  int(yspace/self.pitch_)+1
-        xs = int(xspace/self.pitch_)+1
-        self.design_space_       = np.zeros((num_layers, ys, xs), dtype=np.bool_)
-        self.design_space_nets_  = np.empty((num_layers, ys, xs), dtype=object)
 
     def scale_value(self, x):
         return self.px_*x/self.def_scale_
@@ -543,7 +534,6 @@ def scad_pnr(db, component_file, routing_file, platform, design, def_file, resul
     params.set_layers_per_via(lpv)
 
     print("\nInitializing design space")
-    params.design_space_init(xbulk, ybulk, 10)
     params.set_render_resolution(res)
     print("Initialization complete.")
 
