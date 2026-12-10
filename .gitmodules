@@ -1,7 +1,4 @@
 
-[submodule "tools/slicer"]
-	path = tools/slicer
-	url = https://github.com/utah-MFDA/OpenGL-STL-slicer.git
 [submodule "pdks/h.r.3.3_pdk"]
 	path = flow/platforms/h.r.3.3/pdk
 	url = https://github.com/utah-MFDA/h.r.3.3_pdk.git
@@ -17,6 +14,3 @@
 [submodule "flow/platforms/p.m.8.k/pdk"]
 	path = flow/platforms/p.m.8.k/pdk
 	url = https://github.com/utah-MFDA/phrozen8k_pdk.git
-[submodule "tools/spring-place"]
-	path = tools/spring-place
-	url = https://github.com/utah-MFDA/spring-place

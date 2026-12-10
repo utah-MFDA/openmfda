@@ -679,9 +679,6 @@ $(RESULTS_DIR)/$(DESIGN)_base.stl: $(RESULTS_DIR)/$(DESIGN)_base.scad
 %.stl: %.scad
 	$(TIME_CMD) $(OPENSCAD) -m make -o $@ -d $@.deps $< 2>&1 | tee $(LOG_DIR)/5_2_stl_render.log
 
-%.slices: %.stl
-	$(TIME_CMD) $(XBUF) python3 ../tools/slicer/pyqt5/app_qt.py $< ${LAYER_VAL} $@ 2>&1 | tee $(LOG_DIR)/5_3_slicer.log
-
 ${RESULTS_DIR}/${DESIGN}.${PLATFORM}.zip: $(RESULTS_DIR)/$(DESIGN)_base.stl
 	$(PYTHON3) $(SLICER_SCRIPT) \
 		--stl $< \
@@ -692,7 +689,7 @@ ${RESULTS_DIR}/${DESIGN}.${PLATFORM}.zip: $(RESULTS_DIR)/$(DESIGN)_base.stl
 	7z a -tzip $@ ${RESULTS_DIR}
 
 clean_render:
-	rm -rf $(RESULTS_DIR)/${DESIGN}.slices $(RESULTS_DIR)/${DESIGN}.stl
+	rm -rf $(RESULTS_DIR)/${DESIGN}.stl
 	rm -rf $(RESULTS_DIR)/*.scad
 	rm -rf $(RESULTS_DIR)/${DESIGN}_lengths.csv
 	rm -rf $(RESULTS_DIR)/wire_length.csv
