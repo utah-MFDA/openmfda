@@ -3,10 +3,10 @@ import sys
 import copy
 import csv
 
-from openmfda_flow import get_placement_data
-from openmfda_flow import openmfda_class
+import get_placement_data
+from project import OpenMFDA
 
-from openmfda_flow import def_obj_load
+from lefdef import def_obj_load
 
 import subprocess
 
@@ -302,7 +302,7 @@ def replace_iter(
 
     repl_ot_file = f'{repl_test_dir}/repl_data_{start_time}.csv'
 
-    omfda_cl = openmfda_class.OpenMFDA(
+    omfda_cl = OpenMFDA(
         design_name=design,
         verilog_file=verilog_file if verilog_file is not None else f'{flow_home}/designs/src/{design}/{design}.v',
         platform=platform

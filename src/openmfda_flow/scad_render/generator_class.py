@@ -849,7 +849,7 @@ class NetBuilder:
 
         print(f"Importing TECH_LEF: {tlef_f}")
         # get layers
-        layer_re = r'LAYER\s*(?P<layer_name>\w*)\s*(?:(?:TYPE\s*(?P<type>(?:ROUTING|CUT))\s*;|DIRECTION\s*(?P<direction>(?:HORIZONTAL|VERTICAL))\s*;|MINWIDTH\s*(?P<minwidth>[\d.]*)\s*;|WIDTH\s*(?P<width>[\d.]*)\s*;)\s*)*END\s*(\w*)\s$' 
+        layer_re = r'LAYER\s*(?P<layer_name>\w*)\s*(?:(?:TYPE\s*(?P<type>(?:ROUTING|CUT))\s*;|DIRECTION\s*(?P<direction>(?:HORIZONTAL|VERTICAL))\s*;|MINWIDTH\s*(?P<minwidth>[\d.]*)\s*;|WIDTH\s*(?P<width>[\d.]*)\s*;)\s*)*END\s*(\w*)\s$'
         layer_re = bytes(layer_re, 'utf-8')
 
         self.layers_list = {

@@ -18,11 +18,10 @@ import csv
 import pandas as pd
 import networkx as nx
 
-from generator_class import NetBuilder
-from generator_class import Pin, Component, Nets
+from generator_class import NetBuilder, Pin, Component, Nets
 #from route_scripts import link_routes, convert_layers, convert_lengths, get_intersections
 #from route_scripts import check_net_intersections
-import route_scripts
+from ..route_scripts import route_scripts
 import lefdef.component_parse as component_parse
 
 ## Regex parsing

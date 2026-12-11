@@ -281,8 +281,8 @@ def link_routes(
                     print("Found", c.name, "!", "pin", pt)
                     return c.name
             return False
-        
-        
+
+
         def get_dev_seg(segmt, ind=0, supress_output=False):
             # check pins
             if components_lef is None:
@@ -322,10 +322,10 @@ def link_routes(
                     if pos[2] != segmt[0][2]:
                         return False, None
                     dist1 = dist_from_pt(
-                        pos_center, [float(segmt[0][0]), float(segmt[0][1])], 
+                        pos_center, [float(segmt[0][0]), float(segmt[0][1])],
                         )
                     dist2 = dist_from_pt(
-                        pos_center, [float(segmt[1][0]), float(segmt[1][1])], 
+                        pos_center, [float(segmt[1][0]), float(segmt[1][1])],
                         )
                     # check pt is far from pos_center
                     if dist1 < err or dist2 < err:
@@ -334,12 +334,12 @@ def link_routes(
                     if not supress_output:
                         print(f"Checking pin {d['port']} at {pos}")
                     if dist_from_line(
-                                [float(segmt[0][0]), float(segmt[0][1])], 
-                                [float(segmt[1][0]), float(segmt[1][1])], 
+                                [float(segmt[0][0]), float(segmt[0][1])],
+                                [float(segmt[1][0]), float(segmt[1][1])],
                             pos_center) < err \
-                            and inside_pts(        
-                                [float(segmt[0][0]), float(segmt[0][1])], 
-                                [float(segmt[1][0]), float(segmt[1][1])], 
+                            and inside_pts(
+                                [float(segmt[0][0]), float(segmt[0][1])],
+                                [float(segmt[1][0]), float(segmt[1][1])],
                             pos_center):
                         print("Found", d['port'], "!")
                         return d['port'], pos
@@ -348,14 +348,14 @@ def link_routes(
                 c_pos = [float(c.x1)*c.lef_cv, float(c.y1)*c.lef_cv]
                 if not supress_output:
                     print(f'Checking {pt} in {c.name} at {c_pos} {c.dir}')
-                is_pts_in_c = (not comp_dict[c.comp].is_pt_in_pins( 
+                is_pts_in_c = (not comp_dict[c.comp].is_pt_in_pins(
                     [float(segmt[0][0]), float(segmt[0][1])],
                     pos=c_pos,
                     orient=c.dir,
                     layer=segmt[0][2],
                     err=err
                     )[0] or not \
-                    comp_dict[c.comp].is_pt_in_pins( 
+                    comp_dict[c.comp].is_pt_in_pins(
                         [float(segmt[1][0]), float(segmt[1][1])],
                         pos=c_pos,
                         orient=c.dir,
@@ -582,7 +582,7 @@ def link_routes(
                     net_G.nodes[f'{ind}_0']['route'] = r_t['route']
                 else:
                     net_G.add_node(f'{ind}_0', route=r_t['route'])
-            
+
             # looks to find components is at the end of route
             if full_component_list is not None and components_lef is not None:
                 if r_t['head'] is False:
@@ -736,7 +736,7 @@ def dist_from_line(pt1, pt2, ch_pt):
     return abs((pt2[1] - pt1[1])*ch_pt[0] - (pt2[0] - pt1[0])*ch_pt[1] + \
         pt2[0]*pt1[1] - pt2[1]*pt1[0]) / \
         (sqrt((pt2[1] - pt1[1])**2 + (pt2[0] - pt1[0])**2))
-        
+
 def inside_pts(pt1, pt2, ch_pt):
     return ch_pt[0] < max(pt1[0], pt2[0]) and \
         ch_pt[0] > min(pt1[0], pt2[0]) and \
@@ -1197,14 +1197,14 @@ def link_routes2(
                         print(r_t)
                         num_br = len(in_routes[ind]["break"])
                         net_G.nodes[f'{ind}_{num_br}']['tail'] = r_t['tail']
-                        
+
         # label break pt as intersection
         for nd in net_G.nodes:
             if nd[0:2] == 'br_':
                 net_G.nodes[nd]['is_intersection'] == True
             else:
                 net_G.nodes[nd]['is_intersection'] == False
-                
+
 
         return net_G
 

@@ -3,90 +3,11 @@ import os
 import sys
 import copy
 import json
-this_file = os.path.abspath(os.path.dirname(__file__))
-is_tool = str(this_file).split('/')[-2]
-sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 import Astr_grid
 import Astar_basic_grid
-
-# testing path configuration
-if is_tool == 'tools':
-    path_for_omfda = os.path.abspath(f"{this_file}/../..")
-else:
-    path_for_omfda = "../openmfda_flow_2up"
-print(f'astar_route: {path_for_omfda}')
-if not os.path.exists(path_for_omfda):
-    raise Exception(f"{path_for_omfda} does not exist")
-
-src_path = os.path.abspath(f"{path_for_omfda}/src/openmfda_flow")
-tool_path = f"{path_for_omfda}/tools"
-flow_path = f"{path_for_omfda}/flow"
-print(src_path)
-sys.path.append(src_path)
-sys.path.append(os.path.abspath(tool_path+'/scad_render'))
-import component_parse
+from lefdef import component_parse
+from lefdef import def_obj_load
 import route_scripts
-import def_obj_load
-#fmt:on
-
-
-# lef_files = []
-# lef_files.append(
-#     os.path.abspath(flow_path+'/platforms/h.r.3.3/lef/h.r.3.3_merged.up.lef'))
-# lef_files.append(
-#     os.path.abspath(flow_path+'/results/albumin_opt_0/base/h.r.3.3_albumin_opt_0_pcells.lef'))
-#
-# CompP = component_parse.ComponentParser()
-#
-# # defs
-# trgt_def = f"{flow_path}/results/albumin_opt_0/base/4_final.def"
-# def_design = def_obj_load.Design().import_def(trgt_def)
-#
-# alb = def_design['design']['albumin_opt_0']
-#
-# # -- design configuration
-#
-# # copied from below cell
-# via_map = {
-#     'M1M2_PR': ['met1', 'met2'],
-#     'M2M3_PR': ['met2', 'met3'],
-#     'M3M4_PR': ['met3', 'met4'],
-#     'M4M5_PR': ['met4', 'met5'],
-#     'M5M6_PR': ['met5', 'met6'],
-#     'M6M7_PR': ['met6', 'met7'],
-#     'M7M8_PR': ['met7', 'met8'],
-#     'M8M9_PR': ['met8', 'met9']
-# }
-#
-# # met mapping
-# layers = {
-#     'met1': 0,
-#     'met2': 1,
-#     'met3': 2,
-#     'met4': 3,
-#     'met5': 4,
-#     'met6': 5,
-#     'met7': 6,
-#     'met8': 7,
-#     'met9': 8,
-#     'met10': 9,
-# }
-#
-# # pitch * def_scale (which is 30 * 1000)
-# def_grid_scale = 30000
-#
-# # load lefs into parser
-# lefs = []
-# for leff in lef_files:
-#     lefs.append(CompP.parser_file(in_file=leff))
-#
-#
-# # get list of components from nets
-# route_dev = [{'dev': c[1].component_type} for c in alb.components.items()]
-#
-# # convert nets to consecutive segments
-# linked_routes = {}
-
 
 def link_def_segments(def_design, lefs, via_map, silent=False):
     linked_routes = {}
@@ -101,14 +22,6 @@ def link_def_segments(def_design, lefs, via_map, silent=False):
             silent=silent
         )
     return linked_routes
-    # linked_routes[net[0]] = route_scripts.link_routes(
-    #     route=net[1].export_as_list(as_3pts=True, via_map=via_map),
-    #     route_devs=[{'dev': c[1].component_type}
-    #                 for c in alb.components.items()],
-    #     components_lef=lefs,
-    #     component_list=alb.export_component_obj_list()
-    # )
-
 
 def link_net(net, net_components, lefs, component_list, via_map, silent=False):
     return route_scripts.link_routes(
@@ -119,11 +32,7 @@ def link_net(net, net_components, lefs, component_list, via_map, silent=False):
         silent=silent
     )
 
-# linked_routes = copy.deepcopy(linked_routes_bkup)
-
 # convert to grid pts
-
-
 def convert_route(linked_routes, def_grid_scale, layers_map, acc=0.0001):
     for net in linked_routes.items():
         print(net[0])
@@ -463,43 +372,6 @@ def add_route_2_grid(a_grid, route, v=0):
 
 def get_path_len(path):
     pass
-
-
-# def check_interpoints_full_segment(pts, key, net_list):
-#     # isfound_pts = False
-#     found_pts_ind = {}
-#
-#     net_segments = net_list[key].nodes['']['route']
-#
-#     for pt in pts:
-#         if pt in net_segments:
-#             pt_ind = net_segments.index(pt)
-#             if pt_ind in found_pts_ind:
-#                 print(" duplicate:", pt, ", ind:", pt_ind)
-#             found_pts_ind[net_segments.index(pt)] = pt
-#         else:
-#             print(f"Point {pt} not found in : {net_segments}")
-#     # check are consecutive
-#     pts_ind_sorted = sorted(list(found_pts_ind.keys()))
-#
-#     pt_ind_list = []
-#     pt_ind_temp_list = []
-#     pt_i1_iter = iter(pts_ind_sorted[:-1])
-#     for ct, pt_i2 in enumerate(pts_ind_sorted[1:]):
-#         pt_i1 = next(pt_i1_iter)
-#         # print(pt_i1, pt_i2)
-#         if len(pt_ind_temp_list) == 0:
-#             pt_ind_temp_list += [pt_i1]
-#         # print((pt_i2 - pt_i1))
-#         if 1 == abs(pt_i2 - pt_i1):
-#             pt_ind_temp_list += [pt_i2]
-#         else:
-#             pt_ind_list += [pt_ind_temp_list]
-#             pt_ind_temp_list = []
-#         if ct >= len(pts_ind_sorted)-2:
-#             pt_ind_list += [pt_ind_temp_list]
-#
-#     return pt_ind_list
 
 
 def remove_patch(path, patch_len=3):

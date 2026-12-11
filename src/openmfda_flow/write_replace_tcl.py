@@ -1,11 +1,11 @@
-from openmfda_flow import openmfda_class
+from project import OpenMFDA
 
 
 def write_replace(
         loc,
         args
         ):
-    proj = openmfda_class.OpenMFDA()
+    proj = OpenMFDA()
     for a in args.items():
         proj.set_replace_arg(a[0], a[1])
     proj.write_replace_config(loc)

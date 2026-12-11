@@ -53,11 +53,12 @@ def run_flow(design_name, platform="h.r.3.3", mk_targets="all", force_run_deps=F
         mk_targets = [mk_targets]
     if force_run_deps:
         mk_args =+ '-B'
-    run_cmd = f"cd flow && make {' '.join(mk_targets)} -e DESIGN={design_name} -e PLATFORM={platform} {' '.join(mk_args)}"
+    flow_path = os.environ["OPENMFDA_ROOT"]+"/flow"
+    run_cmd = f"cd {flow_path} && make {' '.join(mk_targets)} -e DESIGN={design_name} -e PLATFORM={platform} {' '.join(mk_args)}"
     subprocess.run(run_cmd, stdout=None, stderr=None, check=True, shell=True)
     # subprocess.run(["cd flow"],
     #                stdout=None, stderr=None, check=True)
-    # 
+    #
     # subprocess.run(["make", "-e", f"DESIGN={design_name}", "-e", f"PLATFORM={platform}"],
     #                stdout=None, stderr=None, check=True)
 

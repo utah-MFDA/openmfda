@@ -30,18 +30,8 @@ ifeq (, $(shell which ${OPENSCAD}))
 $(error "Could not find executable for OPENSCAD, tried '${OPENSCAD}'")
 endif
 
-#export SCAD_SCRIPT ?= ../tools/scad_render/scad_pnr.py
-export SCAD_SCRIPT ?= ../tools/scad_render/generator_v2.py
+export SCAD_SCRIPT ?= ../src/openmfda_flow/scad_render/generator_v2.py
 export BUILD_PDK_LIBRARY ?=
-
-# The docker image does not have the OpenROAD OpenBD
-# 	references a compatible version
-#### vvvvv removed merge with kicad
-#ifeq (HAS_OPENDB,T)
-#export SCAD_SCRIPT ?= ../tools/scad_render/scad_pnr.py
-#else
-#export SCAD_SCRIPT ?= ../tools/scad_render/generator_v2.py
-#endif
 
 # Add design configure paths here
 DESIGN_CONFIG ?= ./designs/${PLATFORM}/${DESIGN}/config.mk
@@ -59,7 +49,7 @@ ifndef DISPLAY
 export QT_QPA_PLATFORM ?= offscreen
 endif
 
-SLICER_SCRIPT = ../tools/simple_slicer/slice_geom.py
+SLICER_SCRIPT = ../src/openmfda_flow/simple_slicer/slice_geom.py
 
 # Global override Floorplan
 # export CORE_UTILIZATION := 30
@@ -124,7 +114,7 @@ include $(PLATFORM_DIR)/config.mk
 
 # export FIX_DEF
 # 	call 'fix_route' or/and 'fix_render'
-export DEF_FIX_UTIL = ../tools/route_scripts/util.mk
+export DEF_FIX_UTIL = ../src/openmfda_flow/route_scripts/util.mk
 
 # Include design and platform configuration
 include $(DESIGN_CONFIG)
@@ -273,7 +263,6 @@ $(WRAPPED_LIBS):
 	mkdir -p $(OBJECTS_DIR)/lib
 	sed 's/library(\(.*\))/library(\1_mod)/g' $(filter %$(notdir $(@:_mod.lib=.lib)),$(WRAP_LIBS)) | sed 's/cell(\(.*\))/cell(\1_mod)/g' > $@
 
-#include ../tools/verilog_preparser/Makefile
 #include $(FLOW_HOME)/../tools/p_cell_generator/util.mk
 
 #.PHONY: gen_pcells

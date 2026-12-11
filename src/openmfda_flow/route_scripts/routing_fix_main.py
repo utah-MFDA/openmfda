@@ -5,33 +5,11 @@ import routing_fix
 import astar_route
 import Astr_grid
 import copy
+from lefdef import def_obj_load
+from lefdef import component_parse
+import route_scripts
 
 # fmt: off
-this_file_dir = os.path.abspath(os.path.dirname(__file__))
-
-is_tool = str(this_file_dir).split('/')[-2]
-
-if is_tool == 'tools':
-    openmfda_base_dir = os.path.abspath(f'{this_file_dir}/../../')
-    print(openmfda_base_dir)
-else:
-    openmfda_base_dir = os.path.abspath(f'{this_file_dir}/../../openmfda_flow_2up')
-
-if not os.path.exists(openmfda_base_dir):
-    raise Exception(f'openmfda_base_dir is not pointing to a valid dir; {openmfda_base_dir}')
-
-sys.path.append(f'{openmfda_base_dir}/src/openmfda_flow')
-import def_obj_load
-
-sys.path.append(f'{openmfda_base_dir}/tools/scad_render')
-import route_scripts
-import component_parse
-if "LOG_DIR" in os.environ:
-    log_file_base = f"{LOG_DIR}/route_fix"
-else:
-    log_file_base = "./route_fix"
-# fmt: on
-
 
 def transfer_comp(new_netlist, old_netlist):
     for rt, net_val in new_netlist.items():
@@ -171,29 +149,6 @@ def lnk_pts_2_def_obj(
         net_list[rt] = segment_list + via_list
 
     return net_list
-
-
-# def check_inters(lnk_routes):
-#     # in astar_route
-#     seg_inters = astar_route.get_intersections(lnk_routes)
-#
-#     ex_inter_pts = routing_fix.extract_intersect_pt_list2(
-#         seg_inters,
-#     )
-#
-#     # where is this function found?
-#     inter_pts_sgmts = astar_route.get_intersect_indexes(
-#         ex_inter_pts,
-#         lnk_routes
-#     )
-#
-#     o_net_sol = routing_fix.get_outter_sgmt_pts(
-#         lnk_rts=lnk_routes,
-#         inter_pts_sgmts=inter_pts_sgmts
-#     )
-#
-#     return o_net_sol
-
 
 def fix_routes(
     def_file,
@@ -429,7 +384,7 @@ def fix_routes(
                 with open(log_file_base+"_3_queue.txt", "a+") as log_file:
                     log_file.write(f'{q_count}: {rt}\n')
                 q_count += 1
-            # 
+            #
             if cur_net == '':
                 cur_net = rt[0]
             # rt = ['rt_name', [pt1, pt2]]

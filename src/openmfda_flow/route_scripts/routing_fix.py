@@ -8,33 +8,6 @@ from pprint import pprint
 import json
 import copy
 
-this_file = os.path.abspath(os.path.dirname(__file__))
-
-sys.path.append(this_file)
-
-this_file_dirs = str(this_file).split('/')
-print(this_file_dirs)
-is_tool = this_file_dirs[-2]
-
-if is_tool == 'tools':
-    path_for_omfda = os.path.abspath(f"{this_file}/../..")
-else:
-    path_for_omfda = os.path.abspath(f"{this_file}/../../openmfda_flow_2up")
-
-if not os.path.exists(path_for_omfda):
-    raise Exception(
-        f"Not able to find openmfda_flow path; {os.path.abspath(path_for_omfda)}")
-
-src_path = f"{path_for_omfda}/src/openmfda_flow"
-print(os.path.abspath(src_path))
-tool_path = f"{path_for_omfda}/tools"
-flow_path = f"{path_for_omfda}/flow"
-results_path = f"{path_for_omfda}/flow/results"
-
-sys.path.append(os.path.abspath(src_path))
-sys.path.append(os.path.abspath(tool_path+'/scad_render'))
-
-#fmt:off
 from astar_route import insert_list_2_list, \
     add_route_2_grid, \
     get_intersect_indexes, \
@@ -42,14 +15,9 @@ from astar_route import insert_list_2_list, \
 from Astar_basic_grid import BlockedPathException
 import Astar_basic_grid
 import Astr_grid
-
-import component_parse
 import route_scripts
-
-import def_obj_load
-
-#fmt:on
-
+from lefdef import component_parse
+from lefdef import def_obj_load
 
 def get_intersections2(rt_dict, silent=False):
     intersection_dict = {}
