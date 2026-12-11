@@ -4,22 +4,7 @@ import networkx as nx
 import json
 import os
 import sys
-
-# if __name__ != "__main__":
-#     import openmfda_flow.def_obj_grammar as def_grammar
-# else:
-if os.path.abspath(__file__) in sys.path:
-    sys.path.append(os.path.abspath(__file__))
-try:
-    import def_obj_grammar as def_grammar
-except ModuleNotFoundError:
-    if os.path.abspath(os.path.dirname(__file__)) not in sys.path:
-        sys.path.append(
-            os.path.abspath(os.path.dirname(__file__))
-        )
-        import def_obj_grammar as def_grammar
-# import def_obj_grammar as def_grammar
-
+from . import def_obj_grammar as def_grammar
 
 def write_def_header():
     return """VERSION 5.8 ;

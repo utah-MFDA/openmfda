@@ -1,8 +1,7 @@
-
-from lefdef import def_parse
-from lefdef import component_parse
-from lefdef import read_netlist
-from lefdef import def_obj_load
+from openmfda_flow.lefdef import def_parse
+from openmfda_flow.lefdef import component_parse
+from openmfda_flow.lefdef import read_netlist
+from openmfda_flow.lefdef import def_obj_load
 
 import networkx as nx
 from PIL import Image, ImageDraw

@@ -11,7 +11,7 @@ import copy
 
 from pprint import pp
 
-import verilog_grammar
+from . import verilog_grammar
 
 comp_type = "comp_type"
 

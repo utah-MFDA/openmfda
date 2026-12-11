@@ -3,7 +3,7 @@ from lark import Lark, Transformer
 import json
 import os
 
-import def_grammar
+from . import def_grammar
 
 
 class Def_transformer(Transformer):

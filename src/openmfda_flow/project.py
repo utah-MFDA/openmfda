@@ -7,12 +7,12 @@ import re
 import platform as osplt
 from pathlib import PureWindowsPath, PurePosixPath
 
-import config_generator as of
+import openmfda_flow.config_generator as of
 
 # f_path = os.path.abspath(__file__)
 # sys.path.insert(0, f'{f_path}/place_eval')
 # from openmfda_flow.place_eval import get_placement_data
-import get_placement_data
+from . import get_placement_data
 
 
 class OpenMFDA:
