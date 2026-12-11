@@ -19,10 +19,9 @@ import pandas as pd
 import networkx as nx
 
 from generator_class import NetBuilder, Pin, Component, Nets
-#from route_scripts import link_routes, convert_layers, convert_lengths, get_intersections
-#from route_scripts import check_net_intersections
-from ..route_scripts import route_scripts
-import lefdef.component_parse as component_parse
+# This is actually a module route_scripts inside the module route_scripts, not wrong syntax
+from openmfda_flow.route_scripts import route_scripts
+from openmfda_flow.lefdef import component_parse
 
 ## Regex parsing
 pin_block_reg = r'^PINS\s*\d*\s*;\w*\n(?|.*\n)*END\s*PINS$'
