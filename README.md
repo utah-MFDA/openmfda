@@ -35,18 +35,18 @@ Environment variables can be set to specify a specific location for the tools.
 
 ### Python environment
 
-Python package dependencies can be installed using the system package manager, or using a virtual environment.
-To create a virtual environment and install the tool dependencies, run the following commands.
+Python package dependencies should be installed using a [virtual environment](https://docs.python.org/3/library/venv.html).
+To create a virtual environment and install the tool dependencies, run the following commands from the root directory.
 
 ```
 python3 -m venv env
 source env/bin/activate
-pip3 install -r python-requirements.txt
+pip3 install -e ./
 ```
 
 This will create a directory `env` containing the python environment and libraries. To activate
 the environment you will need to run `source env/bin/activate` before using the flow.
-For more information about virtual environments, see https://docs.python.org/3/library/venv.html
+For more information about virtual environments, see [the documentation](https://docs.python.org/3/library/venv.html)
 
 ## Prerequisites for Docker base implementation
 
