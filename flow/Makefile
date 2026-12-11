@@ -1,26 +1,37 @@
 # ==============================================================================
-# Uncomment or add the design to run
+# Change the design and platform here, or run make with flags `-EDESIGN=demo -EPLATFORM=h.r.3.3`
 # ==============================================================================
 PLATFORM ?= h.r.3.3
 export DESIGN ?= demo
 
-OPENROAD_EXE ?= openroad
-KLAYOUT_CMD ?= klayout
-YOSYS_CMD ?= yosys
-OPENSCAD ?= openscad
-#export SCAD_SCRIPT ?= ../tools/scad_render/scad_pnr.py
-export SCAD_SCRIPT ?= ../tools/scad_render/generator_v2.py
+OPENROAD ?= openroad
+PYTHON3 ?= python3
+KLAYOUT ?= klayout
+YOSYS ?= yosys
+ifeq (, $(shell which openscad))
+	OPENSCAD ?= OpenSCAD
+else
+	OPENSCAD ?= openscad
+endif
+
+ifeq (, $(shell which ${OPENROAD}))
+$(error "Could not find executable for OPENROAD, tried '${OPENROAD}'")
+endif
+ifeq (, $(shell which ${PYTHON3}))
+$(error "Could not find executable for PYTHON3, tried '${PYTHON3}'")
+endif
+ifeq (, $(shell which ${KLAYOUT}))
+$(error "Could not find executable for KLAYOUT, tried '${KLAYOUT}'")
+endif
+ifeq (, $(shell which ${YOSYS}))
+$(error "Could not find executable for YOSYS, tried '${YOSYS}'")
+endif
+ifeq (, $(shell which ${OPENSCAD}))
+$(error "Could not find executable for OPENSCAD, tried '${OPENSCAD}'")
+endif
+
+export SCAD_SCRIPT ?= ../src/openmfda_flow/scad_render/generator_v2.py
 export BUILD_PDK_LIBRARY ?=
-
-# The docker image does not have the OpenROAD OpenBD
-# 	references a compatible version
-#### vvvvv removed merge with kicad
-#ifeq (HAS_OPENDB,T)
-#export SCAD_SCRIPT ?= ../tools/scad_render/scad_pnr.py
-#else
-#export SCAD_SCRIPT ?= ../tools/scad_render/generator_v2.py
-#endif
-
 
 # Add design configure paths here
 DESIGN_CONFIG ?= ./designs/${PLATFORM}/${DESIGN}/config.mk
@@ -29,7 +40,7 @@ DESIGN_CONFIG ?= ./designs/${PLATFORM}/${DESIGN}/config.mk
 export PLACE_PINS_ARGS ?=
 
 # Set for new versions of openroad, sites is no longer a valid argument in tcl file.
-# 	This just changes the reference to a script compatible to newer versions of 
+# 	This just changes the reference to a script compatible to newer versions of
 # 	OpenROAD
 export NEW_VER_FL_SITE ?=
 
@@ -38,12 +49,11 @@ ifndef DISPLAY
 export QT_QPA_PLATFORM ?= offscreen
 endif
 
-PYTHON3 ?= python3
-
-SLICER_SCRIPT = ../tools/simple_slicer/slice_geom.py
+SLICER_SCRIPT = ../src/openmfda_flow/simple_slicer/slice_geom.py
 
 # Global override Floorplan
 # export CORE_UTILIZATION := 30
+#
 # export CORE_ASPECT_RATIO := 1
 # export CORE_MARGIN := 4
 
@@ -58,7 +68,7 @@ SLICER_SCRIPT = ../tools/simple_slicer/slice_geom.py
 
 #-------------------------------------------------------------------------------
 # Default target when invoking without specific target.
-.DEFAULT_GOAL := finish
+.DEFAULT_GOAL := zip
 
 #-------------------------------------------------------------------------------
 # Proper way to initiate SHELL for make
@@ -87,7 +97,6 @@ export TEST_DIR      ?= $(FLOW_HOME)/test
 
 export CUSTOM_SCRIPTS_DIR ?= $(FLOW_HOME)/scripts_custom
 export CUSTOM_TCL_DIR ?= $(FLOW_HOME)/scripts_custom
-
 #-------------------------------------------------------------------------------
 
 ifneq ($(wildcard $(PLATFORM_HOME)/$(PLATFORM)),)
@@ -100,17 +109,15 @@ endif
 
 $(info [INFO][FLOW] Using platform directory $(PLATFORM_DIR))
 include $(PLATFORM_DIR)/config.mk
-
-# additional modules 
+# additional modules
 # 	the are includes below with evironment var defs
 
 # export FIX_DEF
 # 	call 'fix_route' or/and 'fix_render'
-export DEF_FIX_UTIL = ../tools/route_scripts/util.mk
+export DEF_FIX_UTIL = ../src/openmfda_flow/route_scripts/util.mk
 
 # Include design and platform configuration
 include $(DESIGN_CONFIG)
-
 ifneq (,$(strip $(DISTRIB_V)))
 export TECH_LEF = ./platforms/$(PLATFORM)/lef/$(PLATFORM)_$(DISTRIB_V).tlef
 export SC_LEF   = ./platforms/$(PLATFORM)/lef/$(PLATFORM)_merged_$(DISTRIB_V).lef
@@ -133,8 +140,8 @@ export DESIGN_NICKNAME ?= $(DESIGN_NAME)
 export DESIGN_DIR  = $(dir $(DESIGN_CONFIG))
 export LOG_DIR     = $(WORK_HOME)/logs/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)
 export OBJECTS_DIR = $(WORK_HOME)/objects/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)
-export REPORTS_DIR = $(WORK_HOME)/reports/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)
-export RESULTS_DIR = $(WORK_HOME)/results/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)
+export REPORTS_DIR ?= $(WORK_HOME)/reports/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)
+export RESULTS_DIR ?= $(WORK_HOME)/results/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)
 
 ifdef BLOCKS
   $(info [INFO][FLOW] Invoked hierarchical flow.)
@@ -180,13 +187,13 @@ TIME_CMD=/usr/bin/time --verbose
 # Priority is given to
 #       1 user include path to the executable prior to running make
 #       2 user explicit set with variable in Makefile or command line
-OPENROAD_EXE            ?= $(shell command -v openroad)
+OPENROAD            ?= $(shell command -v openroad)
 OPENROAD_ARGS            = -no_init $(OR_ARGS)
-OPENROAD_CMD             = $(OPENROAD_EXE) -exit $(OPENROAD_ARGS)
-OPENROAD_NO_EXIT_CMD     = $(OPENROAD_EXE) $(OPENROAD_ARGS)
-OPENROAD_GUI_CMD         = $(OPENROAD_EXE) -gui $(OR_ARGS)
+OPENROAD_CMD             = $(OPENROAD) -exit $(OPENROAD_ARGS)
+OPENROAD_NO_EXIT_CMD     = $(OPENROAD) $(OPENROAD_ARGS)
+OPENROAD_GUI_CMD         = $(OPENROAD) -gui $(OR_ARGS)
 XYCE_CMD                = Xyce
-KLAYOUT_CMD             ?= $(shell command -v klayout)
+KLAYOUT             ?= $(shell command -v klayout)
 
 #-------------------------------------------------------------------------------
 WRAPPED_LEFS = $(foreach lef,$(notdir $(WRAP_LEFS)),$(OBJECTS_DIR)/lef/$(lef:.lef=_mod.lef))
@@ -226,8 +233,8 @@ $(BLOCK_LEFS):
 #-------------------------------------------------------------------------------
 .PHONY: versions.txt
 versions.txt:
-	@echo openroad `$(OPENROAD_EXE) -version` >> $@
-	@$(KLAYOUT_CMD) -zz -v >> $@
+	@echo openroad `$(OPENROAD) -version` >> $@
+	@$(KLAYOUT) -zz -v >> $@
 
 # Pre-process KLayout tech
 # ==============================================================================
@@ -256,7 +263,6 @@ $(WRAPPED_LIBS):
 	mkdir -p $(OBJECTS_DIR)/lib
 	sed 's/library(\(.*\))/library(\1_mod)/g' $(filter %$(notdir $(@:_mod.lib=.lib)),$(WRAP_LIBS)) | sed 's/cell(\(.*\))/cell(\1_mod)/g' > $@
 
-#include ../tools/verilog_preparser/Makefile
 #include $(FLOW_HOME)/../tools/p_cell_generator/util.mk
 
 #.PHONY: gen_pcells
@@ -266,7 +272,6 @@ $(WRAPPED_LIBS):
 ifdef FIX_DEF
 include $(DEF_FIX_UTIL)
 endif
-
 # ==============================================================================
 #  _     ___ ____  ____      _    ______   __
 # | |   |_ _| __ )|  _ \    / \  |  _ \ \ / /
@@ -305,11 +310,11 @@ clean_synth:
 SYNTH_SCRIPT ?= $(SCRIPTS_DIR)/synth_basic.tcl
 $(SYNTH_STOP_MODULE_SCRIPT):
 	mkdir -p $(RESULTS_DIR) $(LOG_DIR) $(REPORTS_DIR)
-	($(TIME_CMD) $(YOSYS_CMD) $(YOSYS_FLAGS) -c $(HIER_REPORT_SCRIPT)) 2>&1 | tee $(LOG_DIR)/1_0_yosys_hier_report.log
+	($(TIME_CMD) $(YOSYS) $(YOSYS_FLAGS) -c $(HIER_REPORT_SCRIPT)) 2>&1 | tee $(LOG_DIR)/1_0_yosys_hier_report.log
 
 $(RESULTS_DIR)/1_synth.v: $(VERILOG_FILES)
 	mkdir -p $(RESULTS_DIR) $(LOG_DIR) $(REPORTS_DIR)
-	($(TIME_CMD) $(YOSYS_CMD) $(YOSYS_FLAGS) -c $(SYNTH_SCRIPT)) 2>&1 | tee $(LOG_DIR)/1_synth.log
+	($(TIME_CMD) $(YOSYS) $(YOSYS_FLAGS) -c $(SYNTH_SCRIPT)) 2>&1 | tee $(LOG_DIR)/1_synth.log
 
 # Initialize
 #-------------------------------------------------------------------------------
@@ -437,7 +442,6 @@ clean_place:
 route: $(RESULTS_DIR)/3_route.def \
        $(RESULTS_DIR)/3_route.sdc
 # ==============================================================================
-
 reroute:
 	$(TIME_CMD) $(OPENROAD_CMD) $(CUSTOM_SCRIPTS_DIR)/reroute.tcl
 
@@ -466,13 +470,13 @@ clean_route:
 	rm -f  $(LOG_DIR)/3_*
 
 klayout_tr_rpt: $(RESULTS_DIR)/3_route.def $(OBJECTS_DIR)/klayout.lyt
-	$(KLAYOUT_CMD) -rd in_drc="$(REPORTS_DIR)/3_route_drc.rpt" \
+	$(KLAYOUT) -rd in_drc="$(REPORTS_DIR)/3_route_drc.rpt" \
 	        -rd in_def="$<" \
 	        -rd tech_file=$(OBJECTS_DIR)/klayout.lyt \
 	        -rm $(UTILS_DIR)/viewDrc.py
 
 klayout_guides: $(RESULTS_DIR)/3_route.def $(OBJECTS_DIR)/klayout.lyt
-	$(KLAYOUT_CMD) -rd in_guide="$(RESULTS_DIR)/route.guide" \
+	$(KLAYOUT) -rd in_guide="$(RESULTS_DIR)/route.guide" \
 	        -rd in_def="$<" \
 	        -rd net_name=$(GUIDE_NET) \
 	        -rd tech_file=$(OBJECTS_DIR)/klayout.lyt \
@@ -507,8 +511,9 @@ $(RESULTS_DIR)/4_1_fill.sdc: $(RESULTS_DIR)/3_route.sdc
 $(RESULTS_DIR)/4_final.sdc: $(RESULTS_DIR)/3_route.sdc
 	cp $< $@
 
+# This is segfaulting during garbage collection after verilog file is written.
 $(LOG_DIR)/4_report.log: $(RESULTS_DIR)/4_1_fill.def $(RESULTS_DIR)/4_1_fill.sdc
-	($(TIME_CMD) $(OPENROAD_CMD) $(SCRIPTS_DIR)/final_report.tcl -metrics $(LOG_DIR)/4_report.json) 2>&1 | tee $(LOG_DIR)/4_report.log
+	($(TIME_CMD) $(OPENROAD_CMD) $(SCRIPTS_DIR)/final_report.tcl -metrics $(LOG_DIR)/4_report.json || true) 2>&1 | tee $(LOG_DIR)/4_report.log
 
 $(RESULTS_DIR)/4_final.def: $(LOG_DIR)/4_report.log
 
@@ -518,7 +523,7 @@ generate_abstract: $(RESULTS_DIR)/4_final.gds $(RESULTS_DIR)/4_final.def  $(RESU
 # Merge wrapped macros using Klayout
 #-------------------------------------------------------------------------------
 $(WRAPPED_GDSOAS): $(OBJECTS_DIR)/klayout_wrap.lyt $(WRAPPED_LEFS)
-	($(TIME_CMD) $(KLAYOUT_CMD) -zz -rd design_name=$(basename $(notdir $@)) \
+	($(TIME_CMD) $(KLAYOUT) -zz -rd design_name=$(basename $(notdir $@)) \
 	        -rd in_def=$(OBJECTS_DIR)/def/$(notdir $(@:$(STREAM_SYSTEM_EXT)=def)) \
 	        -rd in_files="$(ADDITIONAL_GDSOAS)" \
 	        -rd config_file=$(FILL_CONFIG) \
@@ -531,7 +536,7 @@ $(WRAPPED_GDSOAS): $(OBJECTS_DIR)/klayout_wrap.lyt $(WRAPPED_LEFS)
 #-------------------------------------------------------------------------------
 4_1_MERGED_FILE = $(RESULTS_DIR)/4_1_merged.$(STREAM_SYSTEM_EXT)
 $(4_1_MERGED_FILE): $(RESULTS_DIR)/4_final.def $(OBJECTS_DIR)/klayout.lyt $(GDSOAS_FILES) $(WRAPPED_GDSOAS) $(SEAL_GDSOAS)
-	($(TIME_CMD) stdbuf -o L $(KLAYOUT_CMD) -zz -rd design_name=$(DESIGN_NAME) \
+	($(TIME_CMD) stdbuf -o L $(KLAYOUT) -zz -rd design_name=$(DESIGN_NAME) \
 	        -rd in_def=$< \
 	        -rd in_files="$(GDSOAS_FILES) $(WRAPPED_GDSOAS)" \
 	        -rd config_file=$(FILL_CONFIG) \
@@ -549,7 +554,7 @@ drc: $(REPORTS_DIR)/4_drc.lyrdb
 
 $(REPORTS_DIR)/4_drc.lyrdb: $(6_FINAL_FILE) $(KLAYOUT_DRC_FILE)
 ifneq ($(KLAYOUT_DRC_FILE),)
-	($(TIME_CMD) $(KLAYOUT_CMD) -zz -rd in_gds="$<" \
+	($(TIME_CMD) $(KLAYOUT) -zz -rd in_gds="$<" \
 	        -rd report_file=$(abspath $@) \
 	        -r $(KLAYOUT_DRC_FILE)) 2>&1 | tee $(LOG_DIR)/4_drc.log
 	# Hacky way of getting DRV count (don't error on no matches)
@@ -568,7 +573,7 @@ lvs: $(RESULTS_DIR)/4_lvs.lvsdb
 
 $(RESULTS_DIR)/4_lvs.lvsdb: $(4_FINAL_FILE) $(KLAYOUT_LVS_FILE) $(OBJECTS_DIR)/4_final_concat.cdl
 ifneq ($(KLAYOUT_LVS_FILE),)
-	($(TIME_CMD) $(KLAYOUT_CMD) -b -rd in_gds="$<" \
+	($(TIME_CMD) $(KLAYOUT) -b -rd in_gds="$<" \
 	        -rd cdl_file=$(abspath $(OBJECTS_DIR)/4_final_concat.cdl) \
 	        -rd report_file=$(abspath $@) \
 	        -r $(KLAYOUT_LVS_FILE)) 2>&1 | tee $(LOG_DIR)/4_lvs.log
@@ -591,7 +596,6 @@ clean_finish:
 SIMULATION_SCRIPT = ../tools/simulation/runMFDASim.py
 LENGTH_FILE       = $(RESULTS_DIR)/$(DESIGN)_length.csv
 XYCE_RUN_CONFIG   = $(RESULTS_DIR)/xyce_run.config
-
 .PHONY: simulate clean_simulate
 simulate: $(RESULTS_DIR)/simulation/$(DESIGN_NICKNAME)_xyceOut.csv
 clean_simulate:
@@ -600,17 +604,14 @@ clean_simulate:
 	rm -rf $(RESULTS_DIR)/simulation.log
 	rm -rf $(RESULTS_DIR)/xyce_run.config
 
-ifneq ($(SIMULATION_CONFIG),)
 XYCE_LIB ?= $(abspath $(PLATFORM_DIR)/xyce/MFXyce_0.0.0.so)
 
-#ifneq ($(SIMULATION_CONFIG),)
 .PHONY: xyce_run_config
 xyce_run_config: $(RESULTS_DIR)/xyce_run.config
 
 $(RESULTS_DIR)/xyce_run.config: $(XYCE_LIB)
 	echo '{"xyce_command":"$(XYCE_CMD)", "library_files":["$(XYCE_LIB)"]}' > $@
 
-#<<<<<<< HEAD
 #$(RESULTS_DIR)/simulation/$(DESIGN_NICKNAME)_xyceOut.csv: $(RESULTS_DIR)/4_final.scad $(RESULTS_DIR)/4_final.v $(RESULTS_DIR)/1_synth.v $(SIMULATION_CONFIG) $(RESULTS_DIR)/xyce_run.config
 	# we want to work towards VVVVVVVVVVVVVVVV
 #$(RESULTS_DIR)/xyceOut.csv: $(RESULTS_DIR)/1_synth.v $(RESULTS_DIR)/$(DESIGN)_base.scad $(SIMULATION_CONFIG) $(RESULTS_DIR)/xyce_run.config
@@ -628,18 +629,6 @@ $(RESULTS_DIR)/simulation/$(DESIGN_NICKNAME)_xyceOut.csv: $(RESULTS_DIR)/$(DESIG
 		--length_file $(LENGTH_FILE) \
 		--lib ../tools/simulation/stdCellLib/StandardCellLibrary.csv 2>&1 | tee $(RESULTS_DIR)/simulation.log
 
-# cp $(RESULTS_DIR)/Chem_Eval.csv Chem_Eval_base.csv
-
-# --output_dir $(RESULTS_DIR) \
-# --length_file $(RESULTS_DIR)/$(DESIGN)_lengths.csv
-endif
-# =======
-# 		--xyce_run_config $(RESULTS_DIR)/xyce_run.config \
-# 		--length_file $(RESULTS_DIR)/$(DESIGN)_length.csv \
-# 		--lib ../tools/simulation/stdCellLib/StandardCellLibrary.csv 2>&1 | tee $(RESULTS_DIR)/simulation.log
-#endif
-#>>>>>>> main
-
 # ==============================================================================
 #  ____   ____    _    ____
 # / ___| / ___|  / \  |  _ \
@@ -650,68 +639,46 @@ endif
 
 # render: $(RESULTS_DIR)/4_final.scad # old scad call
 # render: $(RESULTS_DIR)/$(DESIGN)_base.scad # the stl is the new output
-.PHONY: scad render slice zip
+.PHONY: scad render slice zip show
 scad: $(RESULTS_DIR)/$(DESIGN)_base.scad
 render: $(RESULTS_DIR)/$(DESIGN)_base.stl
-slice: $(RESULTS_DIR)/slices/1.png # we reference first png slice
-#slice: $(RESULTS_DIR)/$(DESIGN).slices
 zip: $(RESULTS_DIR)/$(DESIGN).$(PLATFORM).zip
+slice: zip
+show: $(RESULTS_DIR)/$(DESIGN)_base.scad
+	${OPENSCAD} $<
 # ==============================================================================
-# $(TIME_CMD) python3 ../../generator_v2/generator_v2.py $(SCAD_ARGS) \
-
-# <<<<<<< HEAD
-# #$(RESULTS_DIR)/$(DESIGN).scad: $(RESULTS_DIR)/4_final.def $(LIBRARY_DEPS)
-# $(RESULTS_DIR)/4_final.scad: $(RESULTS_DIR)/4_final.def $(LIBRARY_DEPS)
-# =======
 # additional pcell files to include
-
-ifeq ($(SCAD_LIB),)
-SCAD_LIB = $(PLATFORM_DIR)/pdk/scad_lib
-endif
-
-ifneq ($(SCAD_INCLUDE_FILES),)
-SCAD_INCLUDE_FILES += $(SCAD_LIB)/polychannel_v2.scad $(SCAD_LIB)/lef_helper.scad $(SCAD_LIB)/lef_scad_config.scad
-else
-SCAD_INCLUDE_FILES = $(SCAD_LIB)/polychannel_v2.scad $(SCAD_LIB)/lef_helper.scad $(SCAD_LIB)/lef_scad_config.scad
-endif
 
 ifneq ($(PCELL_MERGE_LEF),)
 SCAD_ARGS += --pcell $(SCAD_PCELL)
 endif
 
-#$(RESULTS_DIR)/4_final.scad: $(RESULTS_DIR)/4_final.def $(LIBRARY_DEPS)
 $(RESULTS_DIR)/4_final.scad $(RESULTS_DIR)/$(DESIGN)_base.scad: $(RESULTS_DIR)/4_final.def $(LIBRARY_DEPS)
 	mkdir -p "$(RESULTS_DIR)"
 	$(TIME_CMD) $(PYTHON3) $(SCAD_SCRIPT) $(SCAD_ARGS) \
 		--def_file $< \
         --design ${DESIGN} \
-				--scad_out_file $(RESULTS_DIR)/$(DESIGN)_base.scad \
-				--scad_include $(SCAD_INCLUDE_FILES) \
+		--scad_out_file $(RESULTS_DIR)/$(DESIGN)_base.scad \
 		--results_dir "$(RESULTS_DIR)" 2>&1 | tee $@.log
 	cp $(RESULTS_DIR)/$(DESIGN)_base.scad $(RESULTS_DIR)/4_final.scad
 
 $(RESULTS_DIR)/$(DESIGN)_base.stl: $(RESULTS_DIR)/$(DESIGN)_base.scad
-	openscad $< -o $@
+	${OPENSCAD} $< -o $@
 
 %.stl: %.scad
 	$(TIME_CMD) $(OPENSCAD) -m make -o $@ -d $@.deps $< 2>&1 | tee $(LOG_DIR)/5_2_stl_render.log
 
-%.slices: %.stl
-	$(TIME_CMD) $(XBUF) python3 ../tools/slicer/pyqt5/app_qt.py $< ${LAYER_VAL} $@ 2>&1 | tee $(LOG_DIR)/5_3_slicer.log
-
-$(RESULTS_DIR)/slices/1.png: $(RESULTS_DIR)/$(DESIGN)_base.stl
+${RESULTS_DIR}/${DESIGN}.${PLATFORM}.zip: $(RESULTS_DIR)/$(DESIGN)_base.stl
 	$(PYTHON3) $(SLICER_SCRIPT) \
 		--stl $< \
 		--out_dir $(RESULTS_DIR)/slices \
 		--resolution $(PRINTER_PX_RES) \
-		--layer_height $(LAYER_VAL)
-
-
-${RESULTS_DIR}/${DESIGN}.${PLATFORM}.zip: ${RESULTS_DIR}/${DESIGN}.slices
+		--layer_height $(LAYER_VAL) \
+		2>&1 | tee $(LOG_DIR)/5_3_slicer.log
 	7z a -tzip $@ ${RESULTS_DIR}
 
 clean_render:
-	rm -rf $(RESULTS_DIR)/${DESIGN}.slices $(RESULTS_DIR)/${DESIGN}.stl
+	rm -rf $(RESULTS_DIR)/${DESIGN}.stl
 	rm -rf $(RESULTS_DIR)/*.scad
 	rm -rf $(RESULTS_DIR)/${DESIGN}_lengths.csv
 	rm -rf $(RESULTS_DIR)/wire_length.csv
@@ -728,10 +695,6 @@ clean_zip:
 # |_|  |_|___|____/ \____|
 #
 # ==============================================================================
-
-all: $(SDC_FILE) $(WRAPPED_LIBS) $(DONT_USE_LIBS) $(OBJECTS_DIR)/klayout.lyt $(WRAPPED_GDSOAS)
-	mkdir -p $(RESULTS_DIR) $(LOG_DIR) $(REPORTS_DIR)
-	($(TIME_CMD) $(OPENROAD_CMD) $(SCRIPTS_DIR)/run_all.tcl -metrics $(LOG_DIR)/run_all.json) 2>&1 | tee $(LOG_DIR)/run_all.log
 
 clean:
 	@echo
@@ -756,7 +719,7 @@ RESULTS_DEF = $(notdir $(sort $(wildcard $(RESULTS_DIR)/*.def)))
 RESULTS_GDS = $(notdir $(sort $(wildcard $(RESULTS_DIR)/*.gds)))
 RESULTS_OAS = $(notdir $(sort $(wildcard $(RESULTS_DIR)/*.oas)))
 $(foreach file,$(RESULTS_DEF) $(RESULTS_GDS) $(RESULTS_OAS),klayout_$(file)): klayout_%: $(OBJECTS_DIR)/klayout.lyt
-	$(KLAYOUT_CMD) -nn $(OBJECTS_DIR)/klayout.lyt $(RESULTS_DIR)/$*
+	$(KLAYOUT) -nn $(OBJECTS_DIR)/klayout.lyt $(RESULTS_DIR)/$*
 
 gui_final: gui_4_final.def
 
